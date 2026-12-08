@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GHARIBAH INTERACTIVE LEARNING - Tahsin Kelas VII</title>
+  <!-- Google Fonts: Scheherazade New & Amiri untuk Teks Al-Qur'an jelas, Plus Jakarta Sans untuk UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f5132;
+      --primary-light: #198754;
+      --primary-soft: #e8f5e9;
+      --gold: #d4af37;
+      --gold-dark: #aa851c;
+      --gold-soft: #fdf8e7;
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #dce5df;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --shadow: 0 8px 24px rgba(15, 81, 50, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Tipografi Arab */
+    .arabic-text {
+      font-family: 'Scheherazade New', 'Amiri Quran', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: 2rem;
+      line-height: 2.3;
+      color: #0b3b24;
+      font-weight: 700;
+    }
+
+    .arabic-highlight {
+      background: linear-gradient(120deg, rgba(212, 175, 55, 0.25) 0%, rgba(212, 175, 55, 0.4) 100%);
+      padding: 2px 10px;
+      border-radius: 8px;
+      border-bottom: 2px solid var(--gold-dark);
+    }
+
+    /* Header & Navigasi */
+    header {
+      background: linear-gradient(135deg, #0b3b24 0%, #146c43 100%);
+      color: white;
+      padding: 1rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--gold);
+      color: #0b3b24;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .brand-title h1 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #fff;
+    }
+
+    .brand-title span {
+      font-size: 0.78rem;
+      color: #f3e5ab;
+      display: block;
+    }
+
+    .student-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Menu Navigasi Horizontal Scrollable di Mobile */
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      overflow-x: auto;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .nav-list {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.45rem;
+      list-style: none;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-btn:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(15, 81, 50, 0.25);
+    }
+
+    /* Container Utama */
+    main {
+      max-width: 1100px;
+      width: 100%;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+      flex: 1;
+    }
+
+    .section-page {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .section-page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Kartu & Elemen UI */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .card-header {
+      border-bottom: 2px solid var(--primary-soft);
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .card-header h2 {
+      color: var(--primary);
+      font-size: 1.35rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .badge-gold {
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      border: 1px solid var(--gold);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Hero Beranda */
+    .hero-banner {
+      background: linear-gradient(135deg, #0b3b24 0%, #198754 100%);
+      color: white;
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .hero-banner::before {
+      content: "﷽";
+      font-family: 'Scheherazade New', serif;
+      font-size: 2.4rem;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-banner h2 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-banner p {
+      color: #e2f1e8;
+      max-width: 680px;
+      margin: 0 auto 1.25rem;
+      font-size: 1rem;
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-pill {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Form Input */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.15);
+    }
+
+    /* Tombol */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #0b3b24;
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #0b3b24;
+    }
+
+    .btn-gold:hover {
+      background: #c59f27;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: white;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-soft);
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.9rem;
+      font-size: 0.85rem;
+      border-radius: 9px;
+    }
+
+    /* Grid Materi & Audio */
+    .materi-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .materi-tab {
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: white;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .materi-tab.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .ayat-box {
+      background: linear-gradient(to bottom, #fdfcf7, #f4f9f6);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      text-align: center;
+    }
+
+    .surah-tag {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .transliterasi {
+      font-style: italic;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-top: 0.5rem;
+    }
+
+    .terjemahan {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 0.25rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .info-box {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.2rem;
+      border-radius: 10px;
+    }
+
+    .info-box.gold {
+      background: var(--gold-soft);
+      border-left-color: var(--gold-dark);
+    }
+
+    .info-box h4 {
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+      font-size: 0.95rem;
+    }
+
+    /* Audio Card */
+    .audio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    .audio-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .audio-controls {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Latihan & Evaluasi */
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 0.6rem;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: white;
+      font-family: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary-light);
+      background: var(--primary-soft);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 700;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .feedback-box {
+      padding: 1rem;
+      border-radius: 12px;
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    .feedback-box.success {
+      background: var(--success-soft);
+      border: 1px solid #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.error {
+      background: var(--danger-soft);
+      border: 1px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    /* Game Edukasi */
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--primary);
+      color: white;
+      padding: 0.9rem 1.25rem;
+      border-radius: 12px;
+      margin-bottom: 1.25rem;
+      font-weight: 700;
+    }
+
+    .timer-pill {
+      background: var(--gold);
+      color: #0b3b24;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    /* Evaluasi Progress */
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      transition: width 0.3s ease;
+    }
+
+    /* Hasil Belajar */
+    .score-circle {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      border: 6px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+    }
+
+    .score-circle span {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.85rem;
+      margin: 1.25rem 0;
+    }
+
+    .stat-item {
+      background: var(--bg);
+      padding: 1rem;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    /* Modal / Notifikasi Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0b3b24;
+      color: white;
+      padding: 0.9rem 1.3rem;
+      border-radius: 12px;
+      border-left: 5px solid var(--gold);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      z-index: 999;
+      display: none;
+      max-width: 360px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero-banner h2 { font-size: 1.45rem; }
+      .arabic-text { font-size: 1.65rem; }
+      .card { padding: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">غ</div>
+        <div class="brand-title">
+          <h1>GHARIBAH INTERACTIVE LEARNING</h1>
+          <span>Tahsin Al-Qur'an • Kelas VII SMP/MTs (Riwayat Hafs 'an Ashim)</span>
+        </div>
+      </div>
+      <div class="student-badge" id="headerStudentBadge">
+        👤 <span id="badgeText">Peserta Didik: Belum Diisi</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGASI UTAMA -->
+  <nav aria-label="Menu Pembelajaran">
+    <ul class="nav-list" id="mainNav">
+      <li><button class="nav-btn active" data-target="beranda">🏠 Beranda</button></li>
+      <li><button class="nav-btn" data-target="petunjuk">📖 Petunjuk</button></li>
+      <li><button class="nav-btn" data-target="tujuan">🎯 Tujuan Belajar</button></li>
+      <li><button class="nav-btn" data-target="materi">📚 Materi Gharibah</button></li>
+      <li><button class="nav-btn" data-target="audio">🎧 Audio Bacaan</button></li>
+      <li><button class="nav-btn" data-target="latihan">✍️ Latihan</button></li>
+      <li><button class="nav-btn" data-target="game">🎮 Game Edukasi</button></li>
+      <li><button class="nav-btn" data-target="evaluasi">📝 Evaluasi (15 Soal)</button></li>
+      <li><button class="nav-btn" data-target="hasil">🏆 Hasil Belajar</button></li>
+      <li><button class="nav-btn" data-target="profil">👨‍🏫 Profil Guru</button></li>
+    </ul>
+  </nav>
+
+  <!-- KONTEN UTAMA -->
+  <main>
+
+    <!-- 1. HALAMAN BERANDA -->
+    <section id="beranda" class="section-page active">
+      <div class="hero-banner">
+        <div class="hero-meta">
+          <span class="hero-pill">Mata Pelajaran: Tahsin Al-Qur'an</span>
+          <span class="hero-pill">Jenjang: Kelas VII SMP/MTs</span>
+          <span class="hero-pill">Riwayat: Hafs 'an Ashim</span>
+        </div>
+        <h2>Selamat Datang di GHARIBAH INTERACTIVE LEARNING</h2>
+        <p>Media pembelajaran interaktif untuk mengenal, mendengarkan, dan mempraktikkan bacaan-bacaan khusus (Ayatul Gharibah) di dalam Al-Qur'an dengan tartil dan benar.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>📝 Identitas Peserta Didik</h2>
+          <span class="badge-gold">Langkah Pertama</span>
+        </div>
+        <p style="margin-bottom: 1rem; color: var(--text-muted);">Silakan isi nama lengkap dan kelas kamu terlebih dahulu sebelum memulai pembelajaran agar hasil evaluasimu tercatat dengan baik.</p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="inputNama">Nama Lengkap Peserta Didik</label>
+            <input type="text" id="inputNama" class="form-control" placeholder="Contoh: Ahmad Fauzan" />
+          </div>
+          <div class="form-group">
+            <label for="inputKelas">Kelas</label>
+            <select id="inputKelas" class="form-control">
+              <option value="">-- Pilih Kelas --</option>
+              <option value="VII-A">VII-A</option>
+              <option value="VII-B">VII-B</option>
+              <option value="VII-C">VII-C</option>
+              <option value="VII-D">VII-D</option>
+              <option value="VII-E">VII-E</option>
+              <option value="VII-F">VII-F</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <button class="btn btn-primary" onclick="simpanIdentitasDanMulai()">🚀 Simpan & Mulai Belajar</button>
+          <button class="btn btn-outline" onclick="bukaHalaman('petunjuk')">📖 Baca Petunjuk Dulu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MENU PETUNJUK -->
+    <section id="petunjuk" class="section-page">
+      <div class="card">
+        <div class="card-header">
+          <h2>📖 Petunjuk Penggunaan Media</h2>
+          <span class="badge-gold">Panduan Siswa</span>
+        </div>
+        <div class="info-grid">
+          <div class="info-box">
+            <h4>1. Tata Cara Mengikuti Pembelajaran</h4>
+            <ul style="padding-left: 1.2rem; margin-top: 0.4rem;">
+              <li>Isi <strong>Nama Lengkap</strong> dan <strong>Kelas</strong> di halaman Beranda.</li>
+              <li>Pahami <strong>Tujuan Pembelajaran</strong> agar tahu target belajarmu.</li>
+              <li>Pelajari seluruh jenis bacaan di menu <strong>Materi Gharibah</strong>.</li>
+              <li>Dengarkan contoh pelafalan asli di menu <strong>Audio Bacaan</strong>.</li>
+              <li>Uji pemahaman melalui <strong>Latihan</strong> dan <strong>Game Edukasi</strong>.</li>
+              <li>Kerjakan 15 soal di menu <strong>Evaluasi</strong> dan kirim hasilnya ke guru.</li>
+            </ul>
+          </div>
+          <div class="info-box gold">
+            <h4>2. Fungsi Tombol Navigasi</h4>
+            <ul style="padding-left: 1.2rem; margin-top: 0.4rem;">
+              <li><strong>🏠 Beranda:</strong> Mengisi identitas siswa & memulai sesi.</li>
+              <li><strong>📚 Materi Gharibah:</strong> Penjelasan kaidah, ayat, dan cara baca.</li>
+              <li><strong>🎧 Audio Bacaan:</strong> Memutar, menjeda, dan mengulang bacaan qari.</li>
+              <li><strong>✍️ Latihan:</strong> Soal latihan interaktif dengan pembahasan langsung.</li>
+              <li><strong>🎮 Game Edukasi:</strong> Tantangan waktu & mencocokkan bacaan.</li>
+              <li><strong>📝 Evaluasi & 🏆 Hasil:</strong> Ujian akhir & pengiriman nilai ke Google Sheets.</li>
+            </ul>
+          </div>
+        </div>
+        <div style="margin-top: 1.25rem;">
+          <button class="btn btn-primary" onclick="bukaHalaman('tujuan')">Lanjut ke Tujuan Pembelajaran ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MENU TUJUAN PEMBELAJARAN -->
+    <section id="tujuan" class="section-page">
+      <div class="card">
+        <div class="card-header">
+          <h2>🎯 Capaian & Tujuan Pembelajaran</h2>
+          <span class="badge-gold">Kurikulum Tahsin Kelas VII</span>
+        </div>
+        <div class="info-box" style="margin-bottom: 1.25rem;">
+          <h4>Capaian Pembelajaran (CP)</h4>
+          <p>Peserta didik mampu memahami kaidah-kaidah bacaan khusus dalam Al-Qur'an (<strong>Ayatul Gharibah</strong>) menurut riwayat Imam Hafs 'an Ashim serta mampu mempraktikkan pelafalannya dengan tepat dan tartil.</p>
+        </div>
+        <h3 style="color: var(--primary); margin-bottom: 0.75rem; font-size: 1.1rem;">Setelah mempelajari media ini, kamu diharapkan mampu:</h3>
+        <div style="display: grid; gap: 0.7rem;">
+          <div class="info-box gold"><strong>1. Menjelaskan Pengertian:</strong> Menjelaskan arti Ayatul Gharibah dalam ilmu tajwid dengan bahasamu sendiri.</div>
+          <div class="info-box"><strong>2. Mengidentifikasi Contoh:</strong> Menemukan contoh-contoh bacaan gharib beserta nama surah dan nomor ayatnya di dalam Al-Qur'an.</div>
+          <div class="info-box gold"><strong>3. Memahami Cara Membaca:</strong> Mempraktikkan cara melafalkan Imalah, Isymam, Tashil, Saktah, Naql, Badal, dan tanda Shifr dengan benar.</div>
+          <div class="info-box"><strong>4. Membedakan Bacaan:</strong> Membedakan antara bacaan Ayatul Gharibah yang memiliki aturan khusus dengan bacaan tajwid biasa.</div>
+          <div class="info-box gold"><strong>5. Menyelesaikan Evaluasi:</strong> Menjawab soal-soal evaluasi tentang Ayatul Gharibah secara mandiri dan mencapai nilai ketuntasan.</div>
+        </div>
+        <div style="margin-top: 1.25rem;">
+          <button class="btn btn-primary" onclick="bukaHalaman('materi')">Mulai Pelajari Materi 📚</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MENU MATERI AYATUL GHARIBAH -->
+    <section id="materi" class="section-page">
+      <div class="card">
+        <div class="card-header">
+          <h2>📚 Materi Ayatul Gharibah (Riwayat Hafs 'an Ashim)</h2>
+          <span class="badge-gold">8 Kaidah Utama</span>
+        </div>
+        <div class="info-box" style="margin-bottom: 1.25rem;">
+          <h4>Apa itu Ayatul Gharibah?</h4>
+          <p>Secara bahasa, <em>Gharibah</em> (غَرِيْبَة) artinya <strong>asing, unik, atau khusus</strong>. Dalam ilmu Tajwid, <strong>Ayatul Gharibah</strong> adalah ayat-ayat tertentu di dalam Al-Qur'an yang memiliki cara baca khusus yang berbeda dari kaidah tulisan atau harakat pada umumnya, sehingga harus dipelajari secara talaqqi (mendengar langsung dari guru yang bersanad) sesuai riwayat Imam Hafs 'an Ashim.</p>
+        </div>
+
+        <p style="font-weight: 700; margin-bottom: 0.5rem; color: var(--primary);">Pilih Jenis Bacaan Gharib di Bawah Ini:</p>
+        <div class="materi-tabs" id="materiTabs"></div>
+        <div id="materiDetailContainer"></div>
+      </div>
+    </section>
+
+    <!-- 5. MENU AUDIO PEMBELAJARAN -->
+    <section id="audio" class="section-page">
+      <div class="card">
+        <div class="card-header">
+          <h2>🎧 Audio Contoh Bacaan Ayatul Gharibah</h2>
+          <span class="badge-gold">Qari: Syekh Mishary Rashid Alafasy</span>
+        </div>
+        <p style="margin-bottom: 1rem; color: var(--text-muted);">Dengarkan pelafalan ayat-ayat gharibah berikut dengan saksama. Gunakan tombol <strong>Putar</strong>, <strong>Jeda</strong>, atau <strong>Ulangi</strong> untuk melatih pelafalanmu. <em>(Membutuhkan koneksi internet untuk memuat stream murattal terverifikasi).</em></p>
+        <div class="audio-grid" id="audioGridContainer"></div>
+      </div>
+    </section>
+
+    <!-- 6. MENU LATIHAN INTERAKTIF -->
+    <section id="latihan" class="section-page">
+      <div class="card">
+        <div class="card-header">
+          <h2>✍️ Latihan Interaktif Mandiri</h2>
+          <span class="badge-gold">Umpan Balik Langsung</span>
+        </div>
+        <div class="materi-tabs">
+          <button class="materi-tab active" onclick="pilihModeLatihan('jodohkan', this)">1. Menjodohkan Istilah</button>
+          <button class="materi-tab" onclick="pilihModeLatihan('pilihContoh', this)">2. Pilih Contoh Gharib</button>
+          <button class="materi-tab" onclick="pilihModeLatihan('identifikasi', this)">3. Identifikasi Kaidah</button>
+        </div>
+        <div id="latihanContainer"></div>
+      </div>
+    </section>
+
+    <!-- 7. MENU GAME EDUKASI -->
+    <section id="game" class="section-page">
+      <div class="card">
+        <div class="card-header">
+          <h2>🎮 Game Edukasi: Tantangan Gharibah Cepat!</h2>
+          <span class="badge-gold">Waktu: 60 Detik</span>
+        </div>
+        <div id="gameIntro">
+          <p style="margin-bottom: 1rem;">Uji ketangkasanmu mengenali contoh ayat dan kaidah Ayatul Gharibah dalam waktu <strong>60 detik</strong>! Setiap jawaban benar bernilai <strong>+100 poin</strong> dan beruntun benar mendapat bonus poin.</p>
+          <button class="btn btn-gold" onclick="mulaiGame()">▶️ Mulai Tantangan Game!</button>
+        </div>
+        <div id="gamePlayArea" style="display: none;">
+          <div class="game-hud">
+            <div>Skor: <span id="gameScore">0</span> pts</div>
+            <div>Kombo: <span id="gameCombo">0</span>x 🔥</div>
+            <div class="timer-pill">⏱️ <span id="gameTimer">60</span>d</div>
+          </div>
+          <div id="gameQuestionBox"></div>
+        </div>
+        <div id="gameResultArea" style="display: none; text-align: center;"></div>
+      </div>
+    </section>
+
+    <!-- 8. MENU EVALUASI -->
+    <section id="evaluasi" class="section-page">
+      <div class="card">
+        <div class="card-header">
+          <h2>📝 Evaluasi Akhir Pembelajaran (15 Soal)</h2>
+          <span class="badge-gold" id="kkmBadge">KKM: 75</span>
+        </div>
+        <div id="evaluasiIntro">
+          <p style="margin-bottom: 0.75rem;">Ketentuan Evaluasi:</p>
+          <ul style="padding-left: 1.3rem; margin-bottom: 1.25rem; color: var(--text-muted);">
+            <li>Terdiri dari <strong>15 soal pilihan ganda</strong> (tingkat mudah, sedang, hingga menantang).</li>
+            <li>Urutan soal dan pilihan jawaban diacak secara otomatis untuk setiap siswa.</li>
+            <li>Pembahasan lengkap akan muncul setelah seluruh soal selesai dikerjakan.</li>
+          </ul>
+          <button class="btn btn-primary" onclick="mulaiEvaluasi()">✍️ Mulai Kerjakan Evaluasi</button>
+        </div>
+
+        <div id="evaluasiQuizArea" style="display: none;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; margin-bottom: 0.4rem;">
+            <span id="evalProgressText">Soal 1 dari 15</span>
+            <span id="evalLevelBadge" class="badge-gold">Mudah</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="evalProgressBar" style="width: 6.6%;"></div>
+          </div>
+          <div id="evalQuestionContainer"></div>
+          <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+            <button class="btn btn-outline btn-sm" id="btnPrevEval" onclick="navigasiEval(-1)">⬅️ Sebelumnya</button>
+            <button class="btn btn-primary btn-sm" id="btnNextEval" onclick="navigasiEval(1)">Selanjutnya ➡️</button>
+            <button class="btn btn-gold btn-sm" id="btnFinishEval" onclick="selesaikanEvaluasi()" style="display: none;">✅ Selesai & Lihat Nilai</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. MENU HASIL BELAJAR -->
+    <section id="hasil" class="section-page">
+      <div class="card">
+        <div class="card-header">
+          <h2>🏆 Laporan Hasil Belajar Peserta Didik</h2>
+          <span class="badge-gold">Integrasi Google Sheets</span>
+        </div>
+        <div id="hasilBelumAda" style="text-align: center; padding: 1.5rem 0;">
+          <p style="color: var(--text-muted); margin-bottom: 1rem;">Kamu belum menyelesaikan <strong>Evaluasi Akhir</strong>. Silakan kerjakan 15 soal evaluasi terlebih dahulu untuk melihat nilai dan mengirimnya ke guru.</p>
+          <button class="btn btn-primary" onclick="bukaHalaman('evaluasi')">📝 Ke Menu Evaluasi</button>
+        </div>
+
+        <div id="hasilSudahAda" style="display: none;">
+          <div class="score-circle">
+            <span id="resSkor">0</span>
+            <small style="font-weight: 700; color: var(--text-muted);">NILAI AKHIR</small>
+          </div>
+          <div style="text-align: center; margin-bottom: 1rem;">
+            <span id="resStatusBadge" class="badge-gold" style="font-size: 0.95rem; padding: 0.4rem 1.2rem;">STATUS</span>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-item"><small>Nama Siswa</small><strong id="resNama">-</strong></div>
+            <div class="stat-item"><small>Kelas</small><strong id="resKelas">-</strong></div>
+            <div class="stat-item"><small>Jawaban Benar</small><strong id="resBenar" style="color: var(--success);">0</strong></div>
+            <div class="stat-item"><small>Jawaban Salah</small><strong id="resSalah" style="color: var(--danger);">0</strong></div>
+          </div>
+
+          <div id="rekomendasiBox" class="info-box gold" style="margin-bottom: 1.25rem;"></div>
+
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1.5rem;">
+            <button class="btn btn-primary" id="btnKirimSheets" onclick="kirimKeGoogleSheets()">📤 Kirim Hasil ke Google Spreadsheet</button>
+            <button class="btn btn-outline" onclick="mulaiEvaluasi()">🔄 Ulangi Evaluasi</button>
+          </div>
+
+          <hr style="border: none; border-top: 1px solid var(--border); margin: 1.5rem 0;">
+          <h3 style="color: var(--primary); margin-bottom: 1rem;">📋 Pembahasan Detail Evaluasi</h3>
+          <div id="pembahasanContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. MENU PROFIL GURU & PENGATURAN -->
+    <section id="profil" class="section-page">
+      <div class="card">
+        <div class="card-header">
+          <h2>👨‍🏫 Profil Guru & Pengaturan Kelas</h2>
+          <span class="badge-gold">Dapat Diedit</span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="guruNama">Nama Guru Pengampu</label>
+            <input type="text" id="guruNama" class="form-control" value="Ustadz Ahmad Ridwan, S.Pd.I" />
+          </div>
+          <div class="form-group">
+            <label for="guruSekolah">Nama Sekolah / Madrasah</label>
+            <input type="text" id="guruSekolah" class="form-control" value="SMP/MTs Negeri Unggulan" />
+          </div>
+          <div class="form-group">
+            <label for="guruMapel">Mata Pelajaran & Kelas</label>
+            <input type="text" id="guruMapel" class="form-control" value="Tahsin Al-Qur'an — Kelas VII SMP/MTs" />
+          </div>
+          <div class="form-group">
+            <label for="guruKKM">Kriteria Ketuntasan Minimal (KKM)</label>
+            <input type="number" id="guruKKM" class="form-control" min="50" max="100" value="75" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <label for="webAppUrlInput">URL Google Apps Script Web App (Integrasi Google Sheets)</label>
+          <input type="url" id="webAppUrlInput" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" />
+          <small style="color: var(--text-muted);">Tempel URL Web App hasil deploy Google Apps Script di sini agar tombol kirim nilai berfungsi.</small>
+        </div>
+        <button class="btn btn-primary" onclick="simpanProfilGuru()">💾 Simpan Pengaturan Guru</button>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toastNotification" class="toast"></div>
+
+  <footer>
+    <strong>GHARIBAH INTERACTIVE LEARNING</strong> • Media Pembelajaran Tahsin Kelas VII SMP/MTs (Riwayat Hafs 'an Ashim)
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. KONFIGURASI DEFAULT & DATA MATERI TERVERIFIKASI (RIWAYAT HAFS 'AN ASHIM)
+    // =========================================================================
+    // Guru dapat menempelkan URL Web App Google Apps Script secara permanen di bawah ini:
+    const DEFAULT_WEB_APP_URL = "";
+
+    const MATERI_GHARIBAH = [
+      {
+        id: "imalah",
+        nama: "1. Imalah Kubra",
+        surah: "QS. Hud [11]: 41",
+        ayatFull: "وَقَالَ ارْكَبُوا فِيهَا بِسْمِ اللَّهِ مَجْرٰ۪ىهَا وَمُرْسَاهَا",
+        kataGharib: "مَجْرٰ۪ىهَا",
+        transliterasi: "Bismillaahi majreehaa wa mursaahaa",
+        terjemahan: "Dan Nuh berkata: 'Naiklah kamu sekalian ke dalamnya dengan menyebut nama Allah di waktu berlayar dan berlabuhnya.'",
+        kaidah: "Imalah artinya memiringkan bunyi harakat fathah ke arah kasrah (bunyi antara 'a' dan 'e' seperti pada kata 'sate'). Dalam riwayat Hafs 'an Ashim hanya ada 1 tempat wajib Imalah Kubra, ditandai simbol wajik/belah ketupat (◊) di bawah huruf Ra.",
+        caraBaca: "Huruf Ra pada kata مَجْرٰ۪ىهَا tidak dibaca 'majraahaa', melainkan dibaca miring menjadi 'majreehaa' (e taling).",
+        audioUrl: "https://everyayah.com/data/Alafasy_128kbps/011041.mp3"
+      },
+      {
+        id: "isymam",
+        nama: "2. Isymam",
+        surah: "QS. Yusuf [12]: 11",
+        ayatFull: "قَالُوا يَا أَبَانَا مَا لَكَ لَا تَأْمَنَّ۫ا عَلَىٰ يُوسُفَ",
+        kataGharib: "لَا تَأْمَنَّ۫ا",
+        transliterasi: "Qaaluu yaa abaanaa maa laka laa ta'mannaa 'alaa Yuusuf",
+        terjemahan: "Mereka berkata: 'Wahai ayah kami, apa sebabnya kamu tidak mempercayai kami terhadap Yusuf?'",
+        kaidah: "Asal kata ini adalah تَأْمَنُنَا (ta'manunaa) dengan dua huruf Nun. Dua Nun diidghamkan menjadi satu Nun bertasydid, lalu harakat dhammah pada Nun pertama diisyaratkan dengan gerakan bibir (Isymam). Ditandai simbol wajik di atas huruf Mim/Nun.",
+        caraBaca: "Saat menahan dengung (ghunnah) pada huruf Nun bertasydid, kedua bibir dimonyongkan ke depan seolah mengucapkan huruf 'u' tanpa mengeluarkan suara tambahan, lalu kembali normal untuk bunyi 'naa'.",
+        audioUrl: "https://everyayah.com/data/Alafasy_128kbps/012011.mp3"
+      },
+      {
+        id: "tashil",
+        nama: "3. Tashil",
+        surah: "QS. Fussilat [41]: 44",
+        ayatFull: "وَلَوْ جَعَلْنَاهُ قُرْآنًا أَعْجَمِيًّا لَّقَالُوا لَوْلَا فُصِّلَتْ آيَاتُهُ ۖ ءَا۬عْجَمِيٌّ وَعَرَبِيٌّ",
+        kataGharib: "ءَا۬عْجَمِيٌّ",
+        transliterasi: "A-a'jamiyyuw wa 'arabiyy",
+        terjemahan: "...Apakah (patut Al-Qur'an) dalam bahasa asing sedang (rasul adalah orang) Arab?",
+        kaidah: "Tashil artinya meringankan. Pada kata ءَا۬عْجَمِيٌّ bertemu dua hamzah berurutan. Hamzah pertama dibaca jelas (muhaqqaq), sedangkan hamzah kedua yang ditandai bulatan hitam kecil (•) di atas alif dibaca ringan.",
+        caraBaca: "Hamzah pertama dibaca 'A' tegas, lalu hamzah kedua dibaca ringan/lunak di antara bunyi hamzah dan alif (tidak disentak seperti hamzah biasa dan tidak dipanjangkan 2 harakat).",
+        audioUrl: "https://everyayah.com/data/Alafasy_128kbps/041044.mp3"
+      },
+      {
+        id: "saktah",
+        nama: "4. Saktah",
+        surah: "QS. Al-Kahf [18]: 1–2 (dan 3 tempat lain)",
+        ayatFull: "الْحَمْدُ لِلَّهِ الَّذِي أَنزَلَ عَلَىٰ عَبْدِهِ الْكِتَابَ وَلَمْ يَجْعَل لَّهُ عِوَجًا ۜ قَيِّمًا",
+        kataGharib: "عِوَجًا ۜ قَيِّمًا",
+        transliterasi: "...wa lam yaj'al lahuu 'iwajaa (saktah 2 harakat) qayyimal...",
+        terjemahan: "...dan Dia tidak mengadakan kebengkokan di dalamnya; sebagai bimbingan yang lurus...",
+        kaidah: "Saktah adalah berhenti sejenak selama sekitar 2 harakat tanpa mengambil napas, dengan niat melanjutkan bacaan. Ditandai huruf Sin kecil (س) di atas huruf terakhir. Dalam riwayat Hafs ada 4 tempat wajib saktah: Al-Kahf: 1, Yasin: 52, Al-Qiyamah: 27, dan Al-Muthaffifin: 14.",
+        caraBaca: "Baca 'iwajaa' (tanwin diganti mad 'iwadh), tahan suara diam selama 2 ketukan tanpa menarik napas sama sekali, lalu lanjutkan membaca 'qayyimal'.",
+        audioUrl: "https://everyayah.com/data/Alafasy_128kbps/018001.mp3"
+      },
+      {
+        id: "naql",
+        nama: "5. Naql",
+        surah: "QS. Al-Hujurat [49]: 11",
+        ayatFull: "بِئْسَ الِاسْمُ الْفُسُوقُ بَعْدَ الْإِيمَانِ",
+        kataGharib: "بِئْسَ الِاسْمُ",
+        transliterasi: "Bi'salismul-fusuuqu ba'dal-iimaan",
+        terjemahan: "Seburuk-buruk panggilan adalah (panggilan) yang buruk sesudah beriman.",
+        kaidah: "Naql artinya memindahkan. Pada kata الِاسْمُ terjadi pertemuan dua hamzah washal. Harakat kasrah pada hamzah kedua dipindahkan ke huruf Lam sukun sebelumnya, sehingga hamzah tidak lagi dibaca.",
+        caraBaca: "Jangan dibaca 'bi'sa al-ismu', melainkan langsung disambung menjadi 'bi'salismu' (huruf Lam berharakat kasrah).",
+        audioUrl: "https://everyayah.com/data/Alafasy_128kbps/049011.mp3"
+      },
+      {
+        id: "ibdal",
+        nama: "6. Ibdal (Badal saat Ibtida')",
+        surah: "QS. Al-Ahqaf [46]: 4",
+        ayatFull: "أَمْ لَهُمْ شِرْكٌ فِي السَّمَاوَاتِ ۖ اِئْتُونِي بِكِتَابٍ مِّن قَبْلِ هَٰذَا",
+        kataGharib: "اِئْتُونِي",
+        transliterasi: "Iituunii bikitaabim min qabli haadzaa (jika mulai dari kata ini)",
+        terjemahan: "...Datangkanlah kepadaku kitab yang sebelum (Al-Qur'an) ini...",
+        kaidah: "Ibdal artinya mengganti huruf. Jika dibaca washal dari kata sebelumnya, dibaca 'fis-samaawaati'tuunii'. Namun jika memulai bacaan (ibtida') tepat pada kata اِئْتُونِي, dua hamzah bertemu sehingga hamzah kedua yang sukun diganti menjadi huruf Ya mad.",
+        caraBaca: "Jika berhenti di 'as-samaawaat' lalu memulai dari kata berikutnya, baca menjadi 'Iituunii' (dengan Ya panjang 2 harakat), bukan 'I'tuunii'.",
+        audioUrl: "https://everyayah.com/data/Alafasy_128kbps/046004.mp3"
+      },
+      {
+        id: "nunwiqayah",
+        nama: "7. Nun Wiqayah ('Iwadh)",
+        surah: "QS. Al-A'raf [7]: 177",
+        ayatFull: "سَاءَ مَثَلًا ۨ الْقَوْمُ الَّذِينَ كَذَّبُوا بِآيَاتِنَا",
+        kataGharib: "مَثَلًا ۨ الْقَوْمُ",
+        transliterasi: "Saa-a matsalanil-qaumul-ladziina kadzdzabuu bi-aayaatinaa",
+        terjemahan: "Amat buruklah perumpamaan orang-orang yang mendustakan ayat-ayat Kami.",
+        kaidah: "Nun Wiqayah adalah huruf Nun kecil berharakat kasrah (نِ) yang dimunculkan ketika tanwin bertemu dengan hamzah washal (alif lam) saat dibaca washal agar terhindar dari bertemunya dua huruf sukun.",
+        caraBaca: "Saat menyambung bacaan, tanwin pada مَثَلًا dibaca fathah biasa diikuti bunyi 'ni' yang masuk ke Lam: 'matsalanil-qaumu'. Jika berhenti pada مَثَلًا, dibaca mad 'iwadh: 'matsalaa'.",
+        audioUrl: "https://everyayah.com/data/Alafasy_128kbps/007177.mp3"
+      },
+      {
+        id: "shifr",
+        nama: "8. Shifr Mustadir & Mustathil",
+        surah: "QS. Al-Kahf [18]: 38 & QS. Al-Insan [76]: 4",
+        ayatFull: "لَّٰكِنَّا۠ هُوَ اللَّهُ رَبِّي وَلَا أُشْرِكُ بِرَبِّي أَحَدًا",
+        kataGharib: "لَّٰكِنَّا۠",
+        transliterasi: "Laakinna huwallaahu rabbii (washal) / Laakinnaa (waqaf)",
+        terjemahan: "Tetapi aku (percaya bahwa): Dialah Allah, Tuhanku, dan aku tidak mempersekutukan seorang pun dengan Tuhanku.",
+        kaidah: "Shifr Mustadir (bulat sempurna ْ) menandakan huruf tersebut tidak dibaca panjang baik saat washal maupun waqaf (contoh: مِائَةٍ dibaca mi-atin). Sedangkan Shifr Mustathil (bulat lonjong ۠ seperti pada لَّٰكِنَّا۠ dan أَنَا۠) dibaca pendek saat washal, tetapi dibaca panjang 2 harakat saat waqaf.",
+        caraBaca: "Pada kata لَّٰكِنَّا۠: jika diteruskan (washal), Nun dibaca pendek 1 harakat ('laakinna huwallaah'). Jika berhenti (waqaf) pada kata tersebut, Nun dibaca panjang 2 harakat ('laakinnaa').",
+        audioUrl: "https://everyayah.com/data/Alafasy_128kbps/018038.mp3"
+      }
+    ];
+
+    // =========================================================================
+    // 2. BANK SOAL EVALUASI (15 SOAL BERTINGKAT & TERVERIFIKASI)
+    // =========================================================================
+    const BANK_SOAL_EVALUASI = [
+      {
+        level: "Mudah",
+        tanya: "Apa pengertian Ayatul Gharibah dalam ilmu Tajwid?",
+        opsi: [
+          "Ayat-ayat tertentu dalam Al-Qur'an yang memiliki cara baca khusus berbeda dari kaidah tulisan pada umumnya",
+          "Semua ayat Al-Qur'an yang mengandung hukum bacaan idgham dan ikhfa",
+          "Ayat-ayat yang hanya boleh dibaca ketika shalat berjamaah",
+          "Ayat-ayat panjang yang wajib dibaca dalam satu tarikan napas"
+        ],
+        benar: 0,
+        bahas: "Ayatul Gharibah (bacaan asing/khusus) adalah ayat-ayat tertentu yang cara membacanya menyalahi kaidah penulisan umum sehingga harus mengikuti riwayat yang sahih (seperti riwayat Hafs 'an Ashim)."
+      },
+      {
+        level: "Mudah",
+        tanya: "Bacaan Imalah Kubra dalam riwayat Hafs 'an Ashim terdapat pada surah apa?",
+        opsi: [
+          "QS. Hud [11]: 41 pada lafaz مَجْرٰ۪ىهَا",
+          "QS. Yusuf [12]: 11 pada lafaz لَا تَأْمَنَّ۫ا",
+          "QS. Al-Kahf [18]: 1 pada lafaz عِوَجًا",
+          "QS. Al-Hujurat [49]: 11 pada lafaz الِاسْمُ"
+        ],
+        benar: 0,
+        bahas: "Imalah Kubra dalam riwayat Hafs 'an Ashim hanya terdapat di satu tempat, yaitu QS. Hud ayat 41 pada kata مَجْرٰ۪ىهَا (dibaca majreehaa)."
+      },
+      {
+        level: "Mudah",
+        tanya: "Bagaimana cara melafalkan bacaan Imalah pada kata مَجْرٰ۪ىهَا?",
+        opsi: [
+          "Memiringkan bunyi fathah ke arah kasrah sehingga terdengar 'majreehaa'",
+          "Memonyongkan kedua bibir ke depan di tengah dengung",
+          "Berhenti sejenak selama 2 harakat tanpa mengambil napas",
+          "Membaca huruf Ra dengan tebal dan panjang 6 harakat"
+        ],
+        benar: 0,
+        bahas: "Imalah berarti memiringkan bunyi harakat fathah menuju kasrah (seperti bunyi 'e' pada kata 'sate'), sehingga dibaca majreehaa."
+      },
+      {
+        level: "Mudah",
+        tanya: "Istilah tajwid untuk berhenti sejenak selama sekitar 2 harakat tanpa mengambil napas disebut...",
+        opsi: [
+          "Saktah",
+          "Waqaf Lazim",
+          "Tashil",
+          "Naql"
+        ],
+        benar: 0,
+        bahas: "Saktah adalah memutus suara sejenak selama ukuran 2 harakat tanpa bernapas dengan niat melanjutkan kembali bacaan."
+      },
+      {
+        level: "Mudah",
+        tanya: "Tanda huruf kecil apakah yang biasanya menjadi penanda bacaan Saktah pada mushaf Al-Qur'an standar Indonesia?",
+        opsi: [
+          "Huruf Sin kecil (س)",
+          "Huruf Mim kecil (مـ)",
+          "Huruf Nun kecil (نِ)",
+          "Huruf Shad kecil (ص)"
+        ],
+        benar: 0,
+        bahas: "Tanda Saktah pada mushaf standar ditandai dengan huruf Sin kecil (س) yang berasal dari kata Saktah."
+      },
+      {
+        level: "Sedang",
+        tanya: "Perhatikan potongan ayat: قَالُوا يَا أَبَانَا مَا لَكَ لَا تَأْمَنَّ۫ا عَلَىٰ يُوسُفَ. Hukum bacaan gharib pada lafaz yang digarisbawahi adalah...",
+        opsi: [
+          "Isymam",
+          "Tashil",
+          "Imalah",
+          "Ibdal"
+        ],
+        benar: 0,
+        bahas: "Pada QS. Yusuf ayat 11 lafaz لَا تَأْمَنَّ۫ا terdapat hukum Isymam, yaitu memonyongkan bibir ke depan saat menahan ghunnah sebagai isyarat harakat dhammah."
+      },
+      {
+        level: "Sedang",
+        tanya: "Bagaimana praktik yang benar ketika membaca Isymam pada lafaz لَا تَأْمَنَّ۫ا?",
+        opsi: [
+          "Memonyongkan dua bibir saat menahan dengung Nun bertasydid tanpa suara tambahan",
+          "Mengganti bunyi Nun bertasydid menjadi huruf Mim",
+          "Berhenti total dan mengambil napas sebelum mengucapkan kata berikutnya",
+          "Memiringkan bunyi Nun menjadi bunyi 'ne'"
+        ],
+        benar: 0,
+        bahas: "Isymam dilakukan secara visual (gerakan mulut) dengan memonyongkan bibir ke depan di tengah-tengah ghunnah Nun bertasydid tanpa menimbulkan bunyi 'u'."
+      },
+      {
+        level: "Sedang",
+        tanya: "Lafaz ءَا۬عْجَمِيٌّ pada QS. Fussilat [41]: 44 dibaca dengan kaidah...",
+        opsi: [
+          "Tashil (meringankan bunyi hamzah kedua di antara hamzah dan alif)",
+          "Naql (memindahkan harakat hamzah ke huruf sebelumnya)",
+          "Saktah (diam 2 harakat tanpa bernapas)",
+          "Isymam (memonyongkan kedua bibir)"
+        ],
+        benar: 0,
+        bahas: "Pada QS. Fussilat ayat 44 lafaz ءَا۬عْجَمِيٌّ berlaku hukum Tashil, yaitu melunakkan pelafalan hamzah kedua."
+      },
+      {
+        level: "Sedang",
+        tanya: "Pada QS. Al-Hujurat [49]: 11 terdapat bacaan Naql pada lafaz بِئْسَ الِاسْمُ. Bagaimanakah cara membacanya?",
+        opsi: [
+          "Bi'salismul-fusuuqu (harakat kasrah dipindah ke huruf Lam)",
+          "Bi'sa al-ismul-fusuuqu (hamzah dibaca jelas)",
+          "Bi'salsmul-fusuuqu (huruf Lam dibaca sukun)",
+          "Bi'sa-iismul-fusuuqu (dipanjangkan 2 harakat)"
+        ],
+        benar: 0,
+        bahas: "Naql memindahkan harakat kasrah hamzah ke huruf Lam sukun sehingga huruf Lam berharakat kasrah (bi'salismu)."
+      },
+      {
+        level: "Sedang",
+        tanya: "Di bawah ini yang BUKAN termasuk tempat wajib Saktah dalam riwayat Hafs 'an Ashim adalah...",
+        opsi: [
+          "QS. Al-Fatihah [1]: 7 (غَيْرِ الْمَغْضُوبِ)",
+          "QS. Al-Kahf [18]: 1–2 (عِوَجًا ۜ قَيِّمًا)",
+          "QS. Yasin [36]: 52 (مِن مَّرْقَدِنَا ۜ هَٰذَا)",
+          "QS. Al-Muthaffifin [83]: 14 (كَلَّا بَلْ ۜ رَانَ)"
+        ],
+        benar: 0,
+        bahas: "Empat tempat saktah wajib dalam riwayat Hafs adalah Al-Kahf: 1, Yasin: 52, Al-Qiyamah: 27, dan Al-Muthaffifin: 14. Al-Fatihah ayat 7 bukan bacaan saktah."
+      },
+      {
+        level: "Menantang",
+        tanya: "Mengapa pada QS. Al-A'raf [7]: 177 lafaz مَثَلًا ۨ الْقَوْمُ memunculkan bunyi Nun kasrah ('matsalanil-qaumu') ketika dibaca washal?",
+        opsi: [
+          "Karena terdapat Nun Wiqayah untuk mencegah bertemunya dua huruf sukun (tanwin dan lam sukun)",
+          "Karena termasuk hukum Ikhfa Haqiqi yang wajib didengungkan 3 harakat",
+          "Karena huruf Lam pada kata Al-Qaumu adalah Lam Syamsiyah",
+          "Karena terdapat tanda Imalah pada akhir kata matsalan"
+        ],
+        benar: 0,
+        bahas: "Nun Wiqayah (Nun 'Iwadh) berfungsi sebagai penyelamat ketika tanwin bertemu hamzah washal agar bacaan tetap lancar tanpa pertemuan dua sukun."
+      },
+      {
+        level: "Menantang",
+        tanya: "Jika seorang siswa berhenti (waqaf) pada kata السَّمَاوَاتِ di QS. Al-Ahqaf [46]: 4 lalu memulai kembali bacaan (ibtida') tepat pada kata اِئْتُونِي, maka bacaan yang tepat adalah...",
+        opsi: [
+          "Iituunii (hamzah kedua yang sukun diganti menjadi huruf Ya mad 2 harakat)",
+          "I'tuunii (hamzah kedua tetap dibaca sukun menyentak)",
+          "Uutuunii (hamzah pertama berharakat dhammah)",
+          "Aatuunii (hamzah pertama berharakat fathah)"
+        ],
+        benar: 0,
+        bahas: "Dalam kaidah Ibdal/Badal saat ibtida' pada اِئْتُونِي, hamzah sukun setelah hamzah kasrah diganti menjadi huruf Ya mad sehingga dibaca 'Iituunii'."
+      },
+      {
+        level: "Menantang",
+        tanya: "Apa perbedaan utama antara tanda Shifr Mustadir (bulat sempurna) dan Shifr Mustathil (bulat lonjong) di atas huruf Alif?",
+        opsi: [
+          "Shifr Mustadir selalu dibaca pendek (washal & waqaf), sedangkan Shifr Mustathil dibaca pendek saat washal namun panjang 2 harakat saat waqaf",
+          "Shifr Mustadir dibaca 6 harakat, sedangkan Shifr Mustathil dibaca 4 harakat",
+          "Shifr Mustadir hanya ada di Juz 30, sedangkan Shifr Mustathil hanya di Juz 1",
+          "Keduanya sama-sama wajib dibaca panjang 2 harakat baik saat berhenti maupun terus"
+        ],
+        benar: 0,
+        bahas: "Shifr Mustadir menggugurkan fungsi panjang huruf di segala kondisi. Shifr Mustathil (seperti pada أَنَا۠ dan لَّٰكِنَّا۠) gugur saat washal tetapi tetap dibaca mad 2 harakat saat waqaf."
+      },
+      {
+        level: "Menantang",
+        tanya: "Manakah perbedaan paling mendasar antara bacaan Ayatul Gharibah dengan bacaan tajwid biasa?",
+        opsi: [
+          "Ayatul Gharibah memerlukan pengetahuan riwayat khusus karena pelafalannya tidak cukup ditebak hanya dari harakat standar",
+          "Ayatul Gharibah boleh dibaca sesuai logat daerah masing-masing",
+          "Bacaan tajwid biasa tidak memiliki aturan panjang pendek, sedangkan gharibah punya",
+          "Ayatul Gharibah hanya dipelajari oleh imam masjid dan tidak wajib diketahui pelajar"
+        ],
+        benar: 0,
+        bahas: "Bacaan tajwid umum mengikuti kaidah huruf dan harakat secara reguler, sedangkan Ayatul Gharibah memiliki pengecualian khusus berdasarkan riwayat mutawatir yang harus dipelajari secara talaqqi."
+      },
+      {
+        level: "Menantang",
+        tanya: "Pada QS. Al-Kahf [18]: 38 terdapat lafaz لَّٰكِنَّا۠ هُوَ اللَّهُ رَبِّي. Jika kamu membacanya secara washal (terus tanpa berhenti), bagaimanakah bunyi huruf Nun pada لَّٰكِنَّا۠?",
+        opsi: [
+          "Dibaca pendek 1 harakat ('laakinna huwallaahu') karena alif bertanda Shifr Mustathil",
+          "Dibaca panjang 2 harakat ('laakinnaa huwallaahu')",
+          "Dibaca panjang 4 harakat karena bertemu huruf Ha",
+          "Dibaca dengan saktah selama 2 harakat"
+        ],
+        benar: 0,
+        bahas: "Alif pada لَّٰكِنَّا۠ memiliki tanda Shifr Mustathil, sehingga saat dibaca washal (terus) alifnya tidak berfungsi sebagai mad dan Nun dibaca pendek 1 harakat."
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE APLIKASI & NAVIGASI
+    // =========================================================================
+    let studentState = {
+      nama: localStorage.getItem("gharibah_nama") || "",
+      kelas: localStorage.getItem("gharibah_kelas") || "",
+      kkm: parseInt(localStorage.getItem("gharibah_kkm") || "75", 10),
+      webAppUrl: localStorage.getItem("gharibah_webapp") || DEFAULT_WEB_APP_URL,
+      hasilEval: null
+    };
+
+    function showToast(pesan) {
+      const toast = document.getElementById("toastNotification");
+      toast.textContent = pesan;
+      toast.style.display = "block";
+      setTimeout(() => { toast.style.display = "none"; }, 4000);
+    }
+
+    function updateHeaderBadge() {
+      const badgeText = document.getElementById("badgeText");
+      if (studentState.nama && studentState.kelas) {
+        badgeText.textContent = `${studentState.nama} (${studentState.kelas})`;
+      } else {
+        badgeText.textContent = "Peserta Didik: Belum Diisi";
+      }
+      document.getElementById("kkmBadge").textContent = `KKM: ${studentState.kkm}`;
+    }
+
+    function bukaHalaman(targetId) {
+      document.querySelectorAll(".section-page").forEach(sec => sec.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.target === targetId);
+      });
+      const targetSec = document.getElementById(targetId);
+      if (targetSec) targetSec.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => bukaHalaman(btn.dataset.target));
+    });
+
+    function simpanIdentitasDanMulai() {
+      const nama = document.getElementById("inputNama").value.trim();
+      const kelas = document.getElementById("inputKelas").value;
+      if (!nama || !kelas) {
+        showToast("⚠️ Mohon isi Nama Lengkap dan pilih Kelas terlebih dahulu!");
+        return;
+      }
+      studentState.nama = nama;
+      studentState.kelas = kelas;
+      localStorage.setItem("gharibah_nama", nama);
+      localStorage.setItem("gharibah_kelas", kelas);
+      updateHeaderBadge();
+      showToast(`✅ Selamat belajar, ${nama} (${kelas})!`);
+      bukaHalaman("petunjuk");
+    }
+
+    // =========================================================================
+    // 4. RENDER MATERI & AUDIO PEMBELAJARAN
+    // =========================================================================
+    function initMateri() {
+      const tabsContainer = document.getElementById("materiTabs");
+      tabsContainer.innerHTML = MATERI_GHARIBAH.map((item, idx) => `
+        <button class="materi-tab ${idx === 0 ? 'active' : ''}" onclick="tampilkanMateri(${idx}, this)">
+          ${item.nama}
+        </button>
+      `).join("");
+      tampilkanMateri(0);
+    }
+
+    function tampilkanMateri(index, btnEl) {
+      if (btnEl) {
+        document.querySelectorAll("#materiTabs .materi-tab").forEach(b => b.classList.remove("active"));
+        btnEl.classList.add("active");
+      }
+      const m = MATERI_GHARIBAH[index];
+      document.getElementById("materiDetailContainer").innerHTML = `
+        <div class="ayat-box">
+          <span class="surah-tag">${m.surah}</span>
+          <div class="arabic-text">${m.ayatFull}</div>
+          <div style="margin-top: 0.75rem;">
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Fokus Bacaan Gharib:</span><br>
+            <span class="arabic-text arabic-highlight" style="font-size: 2.2rem;">${m.kataGharib}</span>
+          </div>
+          <p class="transliterasi">"${m.transliterasi}"</p>
+          <p class="terjemahan">Artinya: ${m.terjemahan}</p>
+        </div>
+        <div class="info-grid">
+          <div class="info-box">
+            <h4>📌 Penjelasan Kaidah Tajwid</h4>
+            <p>${m.kaidah}</p>
+          </div>
+          <div class="info-box gold">
+            <h4>🗣️ Cara Membaca yang Benar</h4>
+            <p>${m.caraBaca}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    let currentAudioObj = null;
+    let currentLoop = false;
+
+    function initAudio() {
+      const grid = document.getElementById("audioGridContainer");
+      grid.innerHTML = MATERI_GHARIBAH.map((m, idx) => `
+        <div class="audio-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+              <strong style="color:var(--primary);">${m.nama}</strong>
+              <span class="badge-gold">${m.surah}</span>
+            </div>
+            <div class="arabic-text" style="font-size:1.65rem; text-align:right; background:var(--bg); padding:0.5rem 0.8rem; border-radius:10px;">
+              ${m.kataGharib}
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.4rem;">${m.caraBaca}</p>
+          </div>
+          <div>
+            <audio id="audioEl_${idx}" src="${m.audioUrl}" preload="none"></audio>
+            <div class="audio-controls">
+              <button class="btn btn-primary btn-sm" onclick="kontrolAudio(${idx}, 'play')">▶️ Putar</button>
+              <button class="btn btn-outline btn-sm" onclick="kontrolAudio(${idx}, 'pause')">⏸️ Jeda</button>
+              <button class="btn btn-gold btn-sm" onclick="kontrolAudio(${idx}, 'loop')">🔁 Ulangi</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function kontrolAudio(idx, aksi) {
+      const audio = document.getElementById(`audioEl_${idx}`);
+      // Hentikan audio lain yang sedang berjalan
+      document.querySelectorAll("audio").forEach((el, i) => {
+        if (i !== idx) {
+          el.pause();
+          el.currentTime = 0;
+        }
+      });
+
+      if (aksi === "play") {
+        audio.loop = false;
+        audio.play().catch(() => showToast("⚠️ Gagal memutar audio. Pastikan koneksi internet aktif."));
+      } else if (aksi === "pause") {
+        audio.pause();
+      } else if (aksi === "loop") {
+        audio.loop = true;
+        audio.currentTime = 0;
+        audio.play().catch(() => showToast("⚠️ Gagal memutar audio. Pastikan koneksi internet aktif."));
+        showToast("🔁 Mode pengulangan aktif untuk ayat ini.");
+      }
+    }
+
+    // =========================================================================
+    // 5. LATIHAN INTERAKTIF (3 MODE)
+    // =========================================================================
+    const DATA_LATIHAN = {
+      jodohkan: [
+        {
+          tanya: "Pasangkan istilah 'Isymam' dengan pengertian dan praktiknya yang tepat:",
+          opsi: [
+            "Memonyongkan dua bibir ke depan di tengah dengung tanpa mengeluarkan suara",
+            "Memiringkan bunyi harakat fathah ke arah kasrah",
+            "Berhenti sejenak selama 2 harakat tanpa mengambil napas"
+          ],
+          benar: 0,
+          bahas: "Tepat! Isymam adalah isyarat gerakan bibir memonyong ke depan saat menahan dengung pada kata لَا تَأْمَنَّ۫ا."
+        },
+        {
+          tanya: "Pasangkan istilah 'Tashil' dengan cara membacanya yang benar:",
+          opsi: [
+            "Membaca hamzah kedua secara ringan/lunak di antara bunyi hamzah dan alif",
+            "Memindahkan harakat kasrah hamzah ke huruf Lam sukun sebelumnya",
+            "Mengganti hamzah sukun menjadi huruf Ya mad"
+          ],
+          benar: 0,
+          bahas: "Benar! Tashil berarti meringankan bunyi hamzah kedua pada lafaz ءَا۬عْجَمِيٌّ."
+        }
+      ],
+      pilihContoh: [
+        {
+          tanya: "Manakah di bawah ini yang merupakan contoh bacaan Imalah Kubra?",
+          opsi: [
+            "بِسْمِ اللَّهِ مَجْرٰ۪ىهَا وَمُرْسَاهَا (QS. Hud: 41)",
+            "وَلَمْ يَجْعَل لَّهُ عِوَجًا ۜ قَيِّمًا (QS. Al-Kahf: 1)",
+            "بِئْسَ الِاسْمُ الْفُسُوقُ (QS. Al-Hujurat: 11)"
+          ],
+          benar: 0,
+          bahas: "Benar! مَجْرٰ۪ىهَا pada QS. Hud: 41 adalah satu-satunya contoh Imalah Kubra dalam riwayat Hafs 'an Ashim."
+        },
+        {
+          tanya: "Manakah yang termasuk bacaan Gharib (bukan bacaan tajwid biasa)?",
+          opsi: [
+            "لَا تَأْمَنَّ۫ا (QS. Yusuf: 11)",
+            "إِنَّا أَعْطَيْنَاكَ (QS. Al-Kautsar: 1)",
+            "قُلْ هُوَ اللَّهُ أَحَدٌ (QS. Al-Ikhlas: 1)"
+          ],
+          benar: 0,
+          bahas: "Benar! لَا تَأْمَنَّ۫ا mengandung hukum Isymam yang termasuk bacaan khusus (Ayatul Gharibah)."
+        }
+      ],
+      identifikasi: [
+        {
+          tanya: "Pada kata لَّٰكِنَّا۠ (QS. Al-Kahf: 38), terdapat tanda bulatan lonjong (Shifr Mustathil) di atas Alif. Jika kamu membaca terus (washal), hukumnya adalah...",
+          opsi: [
+            "Nun dibaca pendek 1 harakat ('laakinna huwallaahu')",
+            "Nun wajib dibaca panjang 2 harakat ('laakinnaa huwallaahu')",
+            "Wajib berhenti (saktah) selama 2 ketukan"
+          ],
+          benar: 0,
+          bahas: "Tepat! Tanda Shifr Mustathil menggugurkan bacaan panjang ketika washal, namun dibaca panjang 2 harakat saat waqaf."
+        }
+      ]
+    };
+
+    function pilihModeLatihan(mode, btnEl) {
+      if (btnEl) {
+        document.querySelectorAll("#latihan .materi-tab").forEach(b => b.classList.remove("active"));
+        btnEl.classList.add("active");
+      }
+      const daftar = DATA_LATIHAN[mode];
+      const container = document.getElementById("latihanContainer");
+      container.innerHTML = daftar.map((soal, idx) => `
+        <div style="border:1px solid var(--border); border-radius:14px; padding:1.2rem; margin-bottom:1rem;">
+          <p style="font-weight:700; margin-bottom:0.8rem;">Soal ${idx + 1}: ${soal.tanya}</p>
+          <div>
+            ${soal.opsi.map((op, oIdx) => `
+              <button class="option-btn" onclick="cekLatihan('${mode}', ${idx}, ${oIdx}, this)">
+                <strong>${String.fromCharCode(65 + oIdx)}.</strong> <span>${op}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div id="latihanFeedback_${mode}_${idx}"></div>
+        </div>
+      `).join("");
+    }
+
+    function cekLatihan(mode, soalIdx, pilihIdx, btnEl) {
+      const soal = DATA_LATIHAN[mode][soalIdx];
+      const parent = btnEl.parentElement;
+      parent.querySelectorAll(".option-btn").forEach((b, i) => {
+        b.disabled = true;
+        if (i === soal.benar) b.classList.add("correct");
+        else if (i === pilihIdx) b.classList.add("wrong");
+      });
+      const fb = document.getElementById(`latihanFeedback_${mode}_${soalIdx}`);
+      if (pilihIdx === soal.benar) {
+        fb.innerHTML = `<div class="feedback-box success">✅ <strong>Benar!</strong> ${soal.bahas}</div>`;
+      } else {
+        fb.innerHTML = `<div class="feedback-box error">❌ <strong>Kurang Tepat.</strong> ${soal.bahas}</div>`;
+      }
+    }
+
+    // =========================================================================
+    // 6. GAME EDUKASI (TIME ATTACK 60 DETIK)
+    // =========================================================================
+    const GAME_QUESTIONS = [
+      { prompt: "مَجْرٰ۪ىهَا (QS. Hud: 41)", answer: "Imalah Kubra", choices: ["Imalah Kubra", "Isymam", "Tashil", "Saktah"] },
+      { prompt: "لَا تَأْمَنَّ۫ا (QS. Yusuf: 11)", answer: "Isymam", choices: ["Isymam", "Naql", "Imalah Kubra", "Ibdal"] },
+      { prompt: "ءَا۬عْجَمِيٌّ (QS. Fussilat: 44)", answer: "Tashil", choices: ["Tashil", "Saktah", "Isymam", "Nun Wiqayah"] },
+      { prompt: "عِوَجًا ۜ قَيِّمًا (QS. Al-Kahf: 1)", answer: "Saktah", choices: ["Saktah", "Imalah Kubra", "Naql", "Tashil"] },
+      { prompt: "بِئْسَ الِاسْمُ (QS. Al-Hujurat: 11)", answer: "Naql", choices: ["Naql", "Isymam", "Saktah", "Ibdal"] },
+      { prompt: "اِئْتُونِي dibaca 'Iituunii' saat ibtida'", answer: "Ibdal", choices: ["Ibdal", "Tashil", "Imalah Kubra", "Saktah"] },
+      { prompt: "مَثَلًا ۨ الْقَوْمُ (QS. Al-A'raf: 177)", answer: "Nun Wiqayah", choices: ["Nun Wiqayah", "Isymam", "Naql", "Tashil"] },
+      { prompt: "لَّٰكِنَّا۠ (Pendek saat washal, panjang saat waqaf)", answer: "Shifr Mustathil", choices: ["Shifr Mustathil", "Saktah", "Imalah Kubra", "Isymam"] }
+    ];
+
+    let gameTimerInterval = null;
+    let gameScore = 0;
+    let gameCombo = 0;
+    let gameTimeLeft = 60;
+
+    function mulaiGame() {
+      gameScore = 0;
+      gameCombo = 0;
+      gameTimeLeft = 60;
+      document.getElementById("gameIntro").style.display = "none";
+      document.getElementById("gameResultArea").style.display = "none";
+      document.getElementById("gamePlayArea").style.display = "block";
+      updateGameHud();
+      nextGameQuestion();
+
+      clearInterval(gameTimerInterval);
+      gameTimerInterval = setInterval(() => {
+        gameTimeLeft--;
+        updateGameHud();
+        if (gameTimeLeft <= 0) {
+          akhiriGame();
+        }
+      }, 1000);
+    }
+
+    function updateGameHud() {
+      document.getElementById("gameScore").textContent = gameScore;
+      document.getElementById("gameCombo").textContent = gameCombo;
+      document.getElementById("gameTimer").textContent = gameTimeLeft;
+    }
+
+    function nextGameQuestion() {
+      const q = GAME_QUESTIONS[Math.floor(Math.random() * GAME_QUESTIONS.length)];
+      const shuffledChoices = [...q.choices].sort(() => Math.random() - 0.5);
+      document.getElementById("gameQuestionBox").innerHTML = `
+        <div class="ayat-box">
+          <span class="surah-tag">Tebak Kaidah Bacaan</span>
+          <div class="arabic-text" style="font-size:1.85rem;">${q.prompt}</div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:0.65rem;">
+          ${shuffledChoices.map(c => `
+            <button class="btn btn-outline" onclick="jawabGame('${c}', '${q.answer}')">${c}</button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function jawabGame(pilih, benar) {
+      if (pilih === benar) {
+        gameCombo++;
+        gameScore += 100 + (gameCombo > 1 ? gameCombo * 20 : 0);
+      } else {
+        gameCombo = 0;
+      }
+      updateGameHud();
+      nextGameQuestion();
+    }
+
+    function akhiriGame() {
+      clearInterval(gameTimerInterval);
+      document.getElementById("gamePlayArea").style.display = "none";
+      const res = document.getElementById("gameResultArea");
+      res.style.display = "block";
+      let badge = "🏅 Mubtadi' (Pemula Semangat)";
+      if (gameScore >= 1000) badge = "👑 Mahir Tahsin (Luar Biasa!)";
+      else if (gameScore >= 500) badge = "🌟 Mutawassith (Hebat!)";
+
+      res.innerHTML = `
+        <h3 style="color:var(--primary); font-size:1.4rem; margin-bottom:0.5rem;">⏰ Waktu Habis!</h3>
+        <p style="font-size:1.1rem; margin-bottom:0.5rem;">Total Poin Kamu: <strong>${gameScore} Poin</strong></p>
+        <div class="badge-gold" style="font-size:1rem; padding:0.5rem 1.2rem; margin-bottom:1.25rem; display:inline-block;">${badge}</div><br>
+        <button class="btn btn-gold" onclick="mulaiGame()">🔄 Main Lagi</button>
+      `;
+    }
+
+    // =========================================================================
+    // 7. EVALUASI 15 SOAL ACAK & PENGOLAHAN NILAI
+    // =========================================================================
+    let evalQuestionsShuffled = [];
+    let evalUserAnswers = [];
+    let evalCurrentIdx = 0;
+
+    function mulaiEvaluasi() {
+      if (!studentState.nama || !studentState.kelas) {
+        showToast("⚠️ Isi Nama dan Kelas di Beranda dulu sebelum evaluasi!");
+        bukaHalaman("beranda");
+        return;
+      }
+
+      // Acak urutan soal dan urutan pilihan jawaban
+      evalQuestionsShuffled = BANK_SOAL_EVALUASI.map(q => {
+        const indexedOptions = q.opsi.map((text, idx) => ({ text, isCorrect: idx === q.benar }));
+        indexedOptions.sort(() => Math.random() - 0.5);
+        return {
+          level: q.level,
+          tanya: q.tanya,
+          opsi: indexedOptions,
+          bahas: q.bahas
+        };
+      }).sort(() => Math.random() - 0.5);
+
+      evalUserAnswers = new Array(evalQuestionsShuffled.length).fill(null);
+      evalCurrentIdx = 0;
+
+      document.getElementById("evaluasiIntro").style.display = "none";
+      document.getElementById("evaluasiQuizArea").style.display = "block";
+      renderSoalEvaluasi();
+    }
+
+    function renderSoalEvaluasi() {
+      const total = evalQuestionsShuffled.length;
+      const q = evalQuestionsShuffled[evalCurrentIdx];
+      document.getElementById("evalProgressText").textContent = `Soal ${evalCurrentIdx + 1} dari ${total}`;
+      document.getElementById("evalLevelBadge").textContent = `Tingkat: ${q.level}`;
+      document.getElementById("evalProgressBar").style.width = `${((evalCurrentIdx + 1) / total) * 100}%`;
+
+      document.getElementById("evalQuestionContainer").innerHTML = `
+        <p style="font-weight:700; font-size:1.05rem; margin-bottom:1rem;">${evalCurrentIdx + 1}. ${q.tanya}</p>
+        <div>
+          ${q.opsi.map((op, idx) => `
+            <button class="option-btn ${evalUserAnswers[evalCurrentIdx] === idx ? 'selected' : ''}" onclick="pilihJawabanEval(${idx})">
+              <strong>${String.fromCharCode(65 + idx)}.</strong> <span>${op.text}</span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+
+      document.getElementById("btnPrevEval").style.visibility = evalCurrentIdx === 0 ? "hidden" : "visible";
+      if (evalCurrentIdx === total - 1) {
+        document.getElementById("btnNextEval").style.display = "none";
+        document.getElementById("btnFinishEval").style.display = "inline-flex";
+      } else {
+        document.getElementById("btnNextEval").style.display = "inline-flex";
+        document.getElementById("btnFinishEval").style.display = "none";
+      }
+    }
+
+    function pilihJawabanEval(opsiIdx) {
+      evalUserAnswers[evalCurrentIdx] = opsiIdx;
+      renderSoalEvaluasi();
+    }
+
+    function navigasiEval(arah) {
+      evalCurrentIdx += arah;
+      renderSoalEvaluasi();
+    }
+
+    function selesaikanEvaluasi() {
+      const belumDijawab = evalUserAnswers.filter(a => a === null).length;
+      if (belumDijawab > 0) {
+        showToast(`⚠️ Masih ada ${belumDijawab} soal yang belum kamu jawab!`);
+        return;
+      }
+
+      let benar = 0;
+      evalQuestionsShuffled.forEach((q, idx) => {
+        if (q.opsi[evalUserAnswers[idx]].isCorrect) benar++;
+      });
+
+      const total = evalQuestionsShuffled.length;
+      const salah = total - benar;
+      const skor = Math.round((benar / total) * 100);
+      const tuntas = skor >= studentState.kkm;
+
+      studentState.hasilEval = {
+        tanggal: new Date().toLocaleString("id-ID"),
+        nama: studentState.nama,
+        kelas: studentState.kelas,
+        skor: skor,
+        benar: benar,
+        salah: salah,
+        status: tuntas ? "TUNTAS" : "BELUM TUNTAS"
+      };
+
+      tampilkanHalamanHasil();
+      bukaHalaman("hasil");
+    }
+
+    function tampilkanHalamanHasil() {
+      const h = studentState.hasilEval;
+      if (!h) return;
+
+      document.getElementById("hasilBelumAda").style.display = "none";
+      document.getElementById("hasilSudahAda").style.display = "block";
+
+      document.getElementById("resSkor").textContent = h.skor;
+      document.getElementById("resNama").textContent = h.nama;
+      document.getElementById("resKelas").textContent = h.kelas;
+      document.getElementById("resBenar").textContent = `${h.benar} Soal`;
+      document.getElementById("resSalah").textContent = `${h.salah} Soal`;
+
+      const statusBadge = document.getElementById("resStatusBadge");
+      statusBadge.textContent = `${h.status} (KKM: ${studentState.kkm})`;
+      statusBadge.style.background = h.status === "TUNTAS" ? "var(--success-soft)" : "var(--danger-soft)";
+      statusBadge.style.color = h.status === "TUNTAS" ? "var(--success)" : "var(--danger)";
+      statusBadge.style.borderColor = h.status === "TUNTAS" ? "var(--success)" : "var(--danger)";
+
+      const rekBox = document.getElementById("rekomendasiBox");
+      if (h.status === "TUNTAS") {
+        rekBox.innerHTML = `<h4>🎉 Masya Allah, Selamat ${h.nama}!</h4><p>Kamu telah melampaui Kriteria Ketuntasan Minimal (${studentState.kkm}). Terus jaga kelancaran bacaan Al-Qur'anmu dengan rutin muraja'ah bersama guru tahsin.</p>`;
+      } else {
+        rekBox.innerHTML = `<h4>💡 Rekomendasi Belajar Ulang</h4><p>Nilai kamu belum mencapai KKM (${studentState.kkm}). Jangan berkecil hati! Silakan buka kembali menu <strong>Materi Gharibah</strong> dan dengarkan <strong>Audio Bacaan</strong>, lalu coba ulangi evaluasi lagi.</p>`;
+      }
+
+      // Render pembahasan tiap soal
+      document.getElementById("pembahasanContainer").innerHTML = evalQuestionsShuffled.map((q, idx) => {
+        const userChoiceIdx = evalUserAnswers[idx];
+        const isCorrect = q.opsi[userChoiceIdx].isCorrect;
+        const correctOptionText = q.opsi.find(o => o.isCorrect).text;
+        return `
+          <div class="feedback-box ${isCorrect ? 'success' : 'error'}" style="margin-bottom:0.85rem;">
+            <strong>${idx + 1}. ${q.tanya}</strong><br>
+            <span>Jawaban Kamu: <strong>${q.opsi[userChoiceIdx].text}</strong> ${isCorrect ? '✅' : '❌'}</span><br>
+            ${!isCorrect ? `<span>Jawaban Benar: <strong>${correctOptionText}</strong></span><br>` : ''}
+            <small style="display:block; margin-top:0.35rem;"><em>Pembahasan: ${q.bahas}</em></small>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 8. INTEGRASI GOOGLE APPS SCRIPT & GOOGLE SPREADSHEET
+    // =========================================================================
+    async function kirimKeGoogleSheets() {
+      const h = studentState.hasilEval;
+      if (!h) {
+        showToast("⚠️ Tidak ada data evaluasi untuk dikirim.");
+        return;
+      }
+
+      const url = studentState.webAppUrl.trim();
+      if (!url) {
+        showToast("⚠️ URL Google Apps Script belum diatur di menu Profil Guru!");
+        return;
+      }
+
+      const btn = document.getElementById("btnKirimSheets");
+      btn.disabled = true;
+      btn.textContent = "⏳ Mengirim ke Spreadsheet...";
+
+      try {
+        // Menggunakan mode 'no-cors' dengan text/plain agar kompatibel di semua browser HP & Laptop tanpa blokir CORS preflight
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(h)
+        });
+        showToast("✅ Data hasil belajar berhasil dikirim ke Google Spreadsheet!");
+        btn.textContent = "✅ Terkirim ke Spreadsheet";
+      } catch (err) {
+        console.error(err);
+        showToast("❌ Gagal mengirim data. Periksa koneksi internet dan URL Web App.");
+        btn.disabled = false;
+        btn.textContent = "📤 Coba Kirim Ulang";
+      }
+    }
+
+    // =========================================================================
+    // 9. PROFIL GURU & INISIALISASI AWAL
+    // =========================================================================
+    function simpanProfilGuru() {
+      const namaGuru = document.getElementById("guruNama").value.trim();
+      const sekolah = document.getElementById("guruSekolah").value.trim();
+      const mapel = document.getElementById("guruMapel").value.trim();
+      const kkm = parseInt(document.getElementById("guruKKM").value, 10) || 75;
+      const webAppUrl = document.getElementById("webAppUrlInput").value.trim();
+
+      studentState.kkm = kkm;
+      studentState.webAppUrl = webAppUrl;
+
+      localStorage.setItem("gharibah_guru_nama", namaGuru);
+      localStorage.setItem("gharibah_guru_sekolah", sekolah);
+      localStorage.setItem("gharibah_guru_mapel", mapel);
+      localStorage.setItem("gharibah_kkm", kkm);
+      localStorage.setItem("gharibah_webapp", webAppUrl);
+
+      updateHeaderBadge();
+      showToast("✅ Profil guru, KKM, dan URL Spreadsheet berhasil disimpan!");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (studentState.nama) document.getElementById("inputNama").value = studentState.nama;
+      if (studentState.kelas) document.getElementById("inputKelas").value = studentState.kelas;
+
+      if (localStorage.getItem("gharibah_guru_nama")) document.getElementById("guruNama").value = localStorage.getItem("gharibah_guru_nama");
+      if (localStorage.getItem("gharibah_guru_sekolah")) document.getElementById("guruSekolah").value = localStorage.getItem("gharibah_guru_sekolah");
+      if (localStorage.getItem("gharibah_guru_mapel")) document.getElementById("guruMapel").value = localStorage.getItem("gharibah_guru_mapel");
+      document.getElementById("guruKKM").value = studentState.kkm;
+      document.getElementById("webAppUrlInput").value = studentState.webAppUrl;
+
+      updateHeaderBadge();
+      initMateri();
+      initAudio();
+      pilihModeLatihan("jodohkan");
+    });
+  </script>
+</body>
+</html>
